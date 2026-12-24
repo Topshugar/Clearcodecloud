@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClearCode Cloud</title>
+<style>
+body{margin:0;font-family:Arial;background:#050505;color:#fff}
+header{padding:20px;display:flex;justify-content:space-between}
+.logo{color:#f0b90b;font-weight:bold;font-size:24px}
+.hero{text-align:center;padding:40px 20px}
+h1{font-size:38px;line-height:1.1}
+p{color:#bbb}
+input,button{width:90%;max-width:420px;padding:15px;border-radius:10px;border:1px solid #333;margin:8px 0;font-size:16px}
+input{background:#111;color:#fff}
+button{background:#f0b90b;color:#000;font-weight:bold;border:none}
+.card{background:#111;border:1px solid #222;border-radius:14px;padding:20px;margin:15px}
+#logs{background:#000;color:#00e676;padding:15px;border-radius:10px;min-height:120px;white-space:pre-line;font-family:monospace}
+.price{font-size:28px;color:#f0b90b;font-weight:bold}
+</style>
+</head>
+<body>
+<header><div class="logo">TOPSHUGAR</div><div>ClearCode Cloud</div></header>
+
+<section class="hero">
+<h1>Deploy your app in naira.<br>No dollar card.</h1>
+<p>Cloud hosting for Nigerian developers. Connect GitHub, click deploy, go live in 2 minutes.</p>
+<input id="repo" placeholder="github.com/username/my-app">
+<input id="app" placeholder="app name, example: myapp">
+<button onclick="deploy()">Deploy Now</button>
+</section>
+
+<div class="card">
+<h3>Deploy Logs</h3>
+<div id="logs">Waiting for deploy...</div>
+<p id="link"></p>
+</div>
+
+<div class="card"><h3>Free</h3><div class="price">₦0</div><p>1 app, sleeps after inactivity</p></div>
+<div class="card"><h3>Starter</h3><div class="price">₦2,500/mo</div><p>1 app always on, custom subdomain</p></div>
+<div class="card"><h3>Pro</h3><div class="price">₦7,500/mo</div><p>5 apps, custom domain, logs and restart</p></div>
+
+<div class="card">
+<h3>My Apps</h3>
+<p>clearcodesystem - Live - Restart | Logs | Delete</p>
+<p id="myapp"></p>
+</div>
+
+<script>
+function deploy(){
+  let app=document.getElementById('app').value||'myapp';
+  let logs=document.getElementById('logs');
+  let steps=[
+    'Connecting to GitHub...',
+    'Cloning repository...',
+    'Installing dependencies...',
+    'Building app...',
+    'Starting server...',
+    'Deploy successful'
+  ];
+  logs.innerText='';
+  steps.forEach((s,i)=>{
+    setTimeout(()=>{
+      logs.innerText+=s+'\n';
+      if(i===steps.length-1){
+        document.getElementById('link').innerHTML='Live: <b style="color:#00e676">https://'+app+'.clearcode.cloud</b>';
+        document.getElementById('myapp').innerText=app+' - Live - Restart | Logs | Delete';
+      }
+    },700*(i+1));
+  });
+}
+</script>
+</body>
+</html>
