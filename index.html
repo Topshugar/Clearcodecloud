@@ -17,6 +17,8 @@ button{background:#f0b90b;color:#000;font-weight:bold;border:none}
 .card{background:#111;border:1px solid #222;border-radius:14px;padding:20px;margin:15px}
 #logs{background:#000;color:#00e676;padding:15px;border-radius:10px;min-height:120px;white-space:pre-line;font-family:monospace}
 .price{font-size:28px;color:#f0b90b;font-weight:bold}
+.waitlist{background:#000;color:#fff;padding:40px 20px;text-align:center}
+.waitlist h2{color:#f0b90b}
 </style>
 </head>
 <body>
@@ -45,6 +47,21 @@ button{background:#f0b90b;color:#000;font-weight:bold;border:none}
 <p>clearcodesystem - Live - Restart | Logs | Delete</p>
 <p id="myapp"></p>
 </div>
+
+<section class="waitlist">
+  <h2>Join ClearCode Cloud Waitlist</h2>
+  <p>Deploy in naira. No dollar card. First 100 developers get early access.</p>
+  <form action="https://formspree.io/f/mvkrvjld" method="POST">
+    <input name="name" placeholder="Your name" required>
+    <br>
+    <input type="email" name="email" placeholder="Your email" required>
+    <br>
+    <input name="whatsapp" placeholder="WhatsApp number">
+    <br>
+    <button type="submit">Join Waitlist</button>
+  </form>
+  <p style="color:#888;font-size:12px">TOPSHUGAR | @glenthomaspo</p>
+</section>
 
 <script>
 function deploy(){
